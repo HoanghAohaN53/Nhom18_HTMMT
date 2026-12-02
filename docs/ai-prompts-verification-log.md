@@ -114,3 +114,10 @@ Các dòng trên tóm tắt yêu cầu và quyết định, không phải bản 
 - Người dùng (nhóm trưởng TV1) xác nhận mọi review tuần 1 đã đạt: TV3 review N18-002, TV1 review N18-003, TV2 review N18-004, TV1 phê duyệt phạm vi/rubric; TV4 review 9 task hạ tầng của TV1. Review được thực hiện ngoài repository; phiên AI chỉ ghi nhận theo xác nhận này, không tự điền thay chữ ký.
 - Tracker: 12 task `Chờ kiểm tra` → `Hoàn thành`; E01, E02, E07 → `Hoàn thành`; giá trị tổng hợp của sheet `Tổng quan` được tính lại từ dữ liệu (13/48 P0) và bật `fullCalcOnLoad` để Excel/LibreOffice tính lại công thức khi mở. Kiểm tra lại bằng so sánh XML: chỉ các ô trạng thái/ghi chú/cờ hoàn thành và giá trị cache của công thức thay đổi; số ô mỗi sheet không đổi.
 - Việc chạy lại bài thử trên máy từng thành viên vẫn để mở, thuộc kiểm tra tái lập (E09).
+
+### N18-007 (TV3, tuần 2) — kịch bản baseline ping/iperf3 (02/12/2026)
+
+- Công cụ: Claude Code (phiên cloud, không có Mininet/Ubuntu VM). Yêu cầu của người dùng: thực hiện W2 của TV3, “Viết script đo ping/iperf3 và lưu kết quả” (`baseline.py`, log).
+- Đã làm: thêm `measurement/baseline.py` (dựa trên `week1_probe.py` và `to_csv.py`, theo protocol metrics-spec §7), `tests/test_baseline.py`, metrics-spec §8.1.
+- Đã kiểm chứng: `python3 -m unittest tests.test_baseline -v` cho kết quả 10/10 OK (runner giả, dữ liệu tổng hợp); `python3 measurement/baseline.py --dry-run` exit 0. Khi chạy cả suite `python3 -m unittest discover -s tests` có 2 lỗi `test_workload.LoopbackRunTests`. Hai lỗi này đã có trước thay đổi, thuộc phần TV2 và chưa điều tra.
+- **Chưa kiểm chứng:** chưa chạy trên Ubuntu VM và chưa có raw đo thật trong `results/raw/`. TV3 cần tự chạy trên VM để có minh chứng N18-007; task chưa được đánh dấu hoàn thành.
